@@ -1,0 +1,100 @@
+/* Creative Hub · 3 couleurs : coquille d'œuf, charbon, vert canard.
+   Identité de mouvement (LottieFiles motion-design, personnalité « Corporate/Premium ») :
+   courbe signature (0.2,0,0,1), durées 200 / 300 / 450 ms, entrées = glissé 12px + fondu, décalage 50 ms. */
+:root {
+  --fond: #F4EFE6; --carte: #FFFCF7; --ligne: #E3DACB; --teinte: #DCEBE7;
+  --encre: #1E2328; --gris: #4A4F55; --gris2: #5B6066;
+  --vert: #1F6F66; --vert-fonce: #165149; --vert-clair: #9ED3C8;
+  --ease: cubic-bezier(.2,0,0,1); --ease-in: cubic-bezier(.3,0,1,1); --ease-out: cubic-bezier(.05,.7,.1,1);
+  --t1: 200ms; --t2: 300ms; --t3: 450ms;
+  --ombre: 0 2px 14px rgba(30,35,40,.06); --ombre-haute: 0 22px 44px rgba(30,35,40,.13);
+  --titre: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fond); color: var(--encre); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--vert); }
+a:hover { color: var(--vert-fonce); }
+h1, h2, h3, .titre { font-family: var(--titre); letter-spacing: -0.03em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; border-radius: 8px; }
+
+.conteneur { max-width: 1180px; margin: 0 auto; padding: 24px 24px 80px; }
+.pile { display: flex; flex-direction: column; }
+.rangee { display: flex; flex-wrap: wrap; align-items: center; }
+.aide { font-size: 15px; font-weight: 500; color: var(--gris); line-height: 1.45; }
+.petit { font-size: 14px; color: var(--gris2); }
+.surtitre { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--vert); }
+
+/* En-tête */
+.entete { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px clamp(16px, 4vw, 40px); }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); }
+.logo-carre { width: 40px; height: 40px; border-radius: 14px; background: var(--encre); display: flex; align-items: center; justify-content: center; }
+.nav { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--carte); box-shadow: var(--ombre); }
+.nav a { height: 40px; padding: 0 16px; border-radius: 999px; color: var(--encre); display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 600; transition: background var(--t1) var(--ease); }
+.nav a:hover { background: var(--fond); }
+.nav a[aria-current="page"] { background: var(--encre); color: #fff; font-weight: 700; }
+.pastille { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--vert); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+
+/* Boutons (pression 0.97, retour 100 ms) */
+.btn { height: 56px; padding: 0 28px; border: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 16px; font-weight: 800; cursor: pointer; transition: transform 100ms var(--ease), box-shadow var(--t1) var(--ease), background var(--t1) var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); transition-duration: 60ms; }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn-vert { background: var(--vert); color: #fff; box-shadow: 0 12px 28px rgba(31,111,102,.28); }
+.btn-vert:hover { color: #fff; background: var(--vert-fonce); }
+.btn-noir { background: var(--encre); color: #fff; box-shadow: 0 12px 28px rgba(30,35,40,.2); }
+.btn-noir:hover { color: #fff; }
+.btn-clair { background: var(--carte); color: var(--encre); box-shadow: var(--ombre); }
+.btn-lien { background: transparent; color: var(--gris); height: 48px; padding: 0 12px; }
+.btn-petit { height: 44px; padding: 0 18px; font-size: 14px; }
+
+/* Cartes (survol : soulèvement + ombre, < 100 ms à l'entrée, 200 ms au retour) */
+.carte { background: var(--carte); border-radius: 26px; box-shadow: var(--ombre); }
+.souleve { transition: transform var(--t1) var(--ease), box-shadow var(--t1) var(--ease); }
+.souleve:hover { transform: translateY(-5px); box-shadow: var(--ombre-haute); transition-duration: 90ms; }
+
+/* Champs */
+.champ { display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 17px; }
+.saisie { height: 60px; padding: 0 20px; border: 2px solid var(--ligne); border-radius: 18px; background: var(--carte); font-size: 17px; font-weight: 500; outline: none; transition: border-color var(--t1) var(--ease), box-shadow var(--t1) var(--ease); width: 100%; }
+textarea.saisie { height: auto; padding: 16px 20px; line-height: 1.5; resize: vertical; }
+.saisie:focus { border-color: var(--vert); box-shadow: 0 0 0 5px rgba(31,111,102,.13); }
+.grille2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+/* Choix (tuiles, pilules) */
+.tuile { position: relative; overflow: hidden; text-align: left; min-height: 128px; padding: 22px; border-radius: 24px; border: 0; background: var(--carte); box-shadow: var(--ombre); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; transition: transform var(--t1) var(--ease), background var(--t2) var(--ease), color var(--t2) var(--ease); }
+.tuile:hover { transform: translateY(-4px); }
+.tuile .forme { position: absolute; right: -18px; top: -18px; width: 84px; height: 84px; background: var(--teinte); transition: background var(--t2) var(--ease), transform var(--t3) var(--ease); }
+.tuile[aria-pressed="true"] { background: var(--vert); color: #fff; }
+.tuile[aria-pressed="true"] .forme { background: var(--vert-clair); transform: rotate(18deg) scale(1.08); }
+.tuile strong { font-family: var(--titre); font-size: 24px; position: relative; }
+.tuile span.sous { font-size: 15px; opacity: .8; position: relative; }
+.pilule { height: 50px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--carte); box-shadow: var(--ombre); font-size: 15px; font-weight: 800; cursor: pointer; transition: background var(--t1) var(--ease), color var(--t1) var(--ease), transform 100ms var(--ease); }
+.pilule:active { transform: scale(.97); }
+.pilule[aria-pressed="true"] { background: var(--encre); color: #fff; }
+
+/* Entrées échelonnées : glissé 12px + fondu, 300 ms, décalage 50 ms */
+@keyframes entree { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.entre { animation: entree var(--t2) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes glisse { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.etape { animation: glisse var(--t3) var(--ease-out) both; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(31,111,102,.55); } 50% { box-shadow: 0 0 0 8px rgba(31,111,102,0); } }
+.pulse { animation: pulse 2s ease-in-out infinite; }
+@keyframes flotte { 0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--r, 0deg)); } }
+.flotte { animation: flotte 6s ease-in-out infinite; }
+/* Succès : pastille qui apparaît (léger dépassement) puis coche tracée */
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+.succes { animation: pop var(--t3) var(--ease-out) both; }
+.succes path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: trace var(--t1) var(--ease) 150ms forwards; }
+/* Erreur : secousse 2-3 oscillations, 350 ms */
+@keyframes secousse { 0%,100% { transform: none; } 20% { transform: translateX(-10px); } 45% { transform: translateX(8px); } 70% { transform: translateX(-4px); } }
+.erreur { animation: secousse 350ms ease-in-out; padding: 14px 18px; border-radius: 16px; background: #FBEDEA; color: #8A2B17; font-weight: 600; font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 720px) {
+  .nav { order: 3; width: 100%; justify-content: space-between; }
+  .nav a { padding: 0 12px; }
+  .masque-mobile { display: none !important; }
+}
